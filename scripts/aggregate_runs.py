@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Aggregate MR-SR / MR-SPL over episodes common to all runs.
 
-    python scripts/aggregate_r3.py VLM_EXP/r3_controls/*/logs/seed_*/output.log [--json]
+    python scripts/aggregate_runs.py VLM_EXP/variants/*/logs/seed_*/output.log [--json]
 
 Each log path must look like .../<config>/logs/seed_<seed>/output.log.
 Values are recomputed from versioned, metre-valued EpisodeResult fields.

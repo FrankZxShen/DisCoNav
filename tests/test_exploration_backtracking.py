@@ -13,7 +13,7 @@ from src.exploration_backtracking import (
 
 
 class ExplorationBacktrackingTests(unittest.TestCase):
-    def test_paper_numerical_example(self):
+    def test_numerical_example(self):
         evidence = directional_history_evidence(0.89, 0.53, 2.0, 1.0)
         self.assertAlmostEqual(evidence, 2.31)
 

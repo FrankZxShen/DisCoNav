@@ -1,4 +1,4 @@
-"""R3-control consistency tests for the released v2 implementation.
+"""Consistency tests for preference fusion, winner determination, and discussion.
 
 These tests exercise the exact-winner-determination, the uniform valuation
 scale, the lambda fusion direction, the refuter's unchanged DS, and the

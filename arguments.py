@@ -97,7 +97,7 @@ def get_args():
     parser.add_argument('--refuter_protocol', type=str, default='random',
                         choices=['random', 'distance', 'confidence', 'round_robin',
                                  'symmetric', 'abstention'],
-                        help='refuter protocol (supplementary material): random (default), distance, '
+                        help='refuter protocol: random (default), distance, '
                              'confidence, round_robin, symmetric, abstention')
     parser.add_argument('--turn_angle', type=float, default=30,
                         help="Agent turn angle in degrees")

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Fig. 8 grid: (tau_es, tau_js) x beta.
+# Grid over the history weights (tau_es, tau_js) and the JS threshold beta.
 # Run from the repository root after the HM3D data and LVLM server are ready.
 
 DISCONAV_PYTHON_BIN="${DISCONAV_PYTHON_BIN:-python}"
 DISCONAV_VLM_URL="${DISCONAV_VLM_URL:-http://127.0.0.1:31559}"
-DISCONAV_FIG8_ROOT="${DISCONAV_FIG8_ROOT:-./VLM_EXP/fig8}"
+DISCONAV_GRID_ROOT="${DISCONAV_GRID_ROOT:-./VLM_EXP/exploration_grid}"
 
 weight_pairs=("2 1" "1 1" "1 2")
 beta_values=("0.1" "0.2" "0.3" "0.4" "0.5" "0.6" "0.7")
@@ -14,7 +14,7 @@ beta_values=("0.1" "0.2" "0.3" "0.4" "0.5" "0.6" "0.7")
 for pair in "${weight_pairs[@]}"; do
     read -r tau_es tau_js <<< "${pair}"
     for beta in "${beta_values[@]}"; do
-        run_dir="${DISCONAV_FIG8_ROOT}/tau_es_${tau_es}_tau_js_${tau_js}_beta_${beta}"
+        run_dir="${DISCONAV_GRID_ROOT}/tau_es_${tau_es}_tau_js_${tau_js}_beta_${beta}"
         "${DISCONAV_PYTHON_BIN}" main.py \
             -d "${run_dir}" \
             --exp_name "seed_1" \

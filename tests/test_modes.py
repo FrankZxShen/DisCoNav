@@ -1,7 +1,7 @@
 """Tests for discussion modes, allocation modes and RNG order.
 
-These run without Habitat or a GPU. They verify that the default (critique/vcg)
-path is unchanged and that each new mode behaves as specified in the task book.
+These run without Habitat or a GPU. They check the default (critique/vcg) path
+and each discussion and allocation mode.
 """
 
 import json

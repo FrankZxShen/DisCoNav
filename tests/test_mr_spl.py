@@ -15,8 +15,8 @@ from src.episode_record import log_episode_result
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import aggregate_r3
-import summarize_r3_logs
+import aggregate_runs
+import summarize_log
 
 
 class FakeSim:
@@ -187,7 +187,7 @@ class RecordAndAggregationTests(unittest.TestCase):
             for bad in (unversioned, missing):
                 other = self.write_log(directory, ["EpisodeResult: " + json.dumps(bad)], seed=42)
                 with self.subTest(record=bad), self.assertRaises(ValueError):
-                    aggregate_r3.aggregate([good, other])
+                    aggregate_runs.aggregate([good, other])
 
     def test_aggregate_enforces_success_threshold(self):
         record = raw_record()
@@ -195,7 +195,7 @@ class RecordAndAggregationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_log(directory, ["EpisodeResult: " + json.dumps(record)])
             with self.assertRaisesRegex(ValueError, "0.2 m"):
-                aggregate_r3.aggregate([path])
+                aggregate_runs.aggregate([path])
 
     def test_summary_reports_timing_for_unversioned_records(self):
         unversioned = {"episode_success": 1, "episode_spl": 0.7}
@@ -203,7 +203,7 @@ class RecordAndAggregationTests(unittest.TestCase):
             path = self.write_log(directory, ["EpisodeResult: " + json.dumps(unversioned),
                                   "Time: 00d 00h 01m 40s,",
                                   'StageTiming: ' + json.dumps({'total_s': 100, 'stages_s': {}})])
-            result = summarize_r3_logs.summarize(path)
+            result = summarize_log.summarize(path)
         self.assertIn("metric_error", result["navigation"])
         self.assertIsNone(result["navigation"]["MR_SPL"])
         self.assertEqual(result["mean_seconds_per_episode"]["T_wall_clock_per_episode"], 100)

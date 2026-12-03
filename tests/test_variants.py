@@ -1,6 +1,6 @@
-"""Tests for the R3 fixes: independent-mode execution, aligned self-reassessment
-prompt, critique pool, refuter protocols, logging, and
-launcher flags. No Habitat, GPU, or LVLM server is needed."""
+"""Tests for independent-mode execution, the self-reassessment prompt, the
+critique pool, refuter protocols, logging, and launcher flags. No Habitat,
+GPU, or LVLM server is needed."""
 
 import json
 import logging
@@ -280,7 +280,7 @@ class SummaryScriptTests(unittest.TestCase):
 
     def test_summary_navigation_js_branch_and_runtime(self):
         sys.path.insert(0, str(ROOT / 'scripts'))
-        import summarize_r3_logs
+        import summarize_log
         call = lambda stage, scores, text, fb=None: 'VLMCall: ' + json.dumps(
             {'stage': stage, 'kind': 'yesno', 'scores': scores, 'fallback': fb, 'text': text,
              'parsed': 'Yes' if 'Yes' in text else ('No' if 'No' in text else 'Neither'), 'latency_s': 1.0})
@@ -300,7 +300,7 @@ class SummaryScriptTests(unittest.TestCase):
             "BundleExecution: {'event': 'installed', 'round_id': 2, 'robot_id': 1, 'targets': ['A', 'B']}",
             "BundleExecution: {'event': 'installed', 'round_id': 2, 'robot_id': 2, 'targets': []}",
         ]
-        result = summarize_r3_logs.summarize(self.write_log(lines))
+        result = summarize_log.summarize(self.write_log(lines))
         self.assertEqual(result['navigation']['MR_SR'], 1)
         self.assertEqual(result['navigation']['MR_SPL'], 0.5)
         self.assertEqual(result['yesno_by_stage']['perception']['answer_vs_argmax_disagree'], 1)
@@ -317,7 +317,7 @@ class SummaryScriptTests(unittest.TestCase):
 
     def test_aggregate_uses_common_episodes(self):
         sys.path.insert(0, str(ROOT / 'scripts'))
-        import aggregate_r3
+        import aggregate_runs
         rec = lambda e, s, spl: 'EpisodeResult: ' + json.dumps(metric_record(e, s, spl))
         with tempfile.TemporaryDirectory() as tmp:
             paths = []
@@ -328,7 +328,7 @@ class SummaryScriptTests(unittest.TestCase):
                 path.parent.mkdir(parents=True)
                 path.write_text('\n'.join(lines) + '\n')
                 paths.append(str(path))
-            result = aggregate_r3.aggregate(paths)
+            result = aggregate_runs.aggregate(paths)
         self.assertEqual(result['common_episodes'], 2)
         self.assertEqual(result['runs']['critique/seed_7'], {'finished': 3, 'SR': 0.5, 'SPL': 0.3})
         self.assertEqual(result['configs']['critique']['SR'], (0.75, 0.3536))
@@ -358,17 +358,16 @@ class ProtocolLabelTests(unittest.TestCase):
             self.assertTrue(all(r['refuter_protocol'] == protocol for r in records), protocol)
 
     def test_launchers_write_one_dir_per_config(self):
-        r3 = (ROOT / 'scripts' / 'run_r3_control.sh').read_text()
-        self.assertIn('RUN_TAG="${CONFIG}"', r3)
+        variant = (ROOT / 'scripts' / 'run_variant.sh').read_text()
+        self.assertIn('RUN_TAG="${CONFIG}"', variant)
         protocol = (ROOT / 'scripts' / 'run_protocol.sh').read_text()
         self.assertIn('OUT="./VLM_EXP/protocols/${PROTOCOL}/"', protocol)
-        self.assertNotIn('table8', protocol.lower())
 
 
 class LauncherFlagTests(unittest.TestCase):
-    def test_every_r3_launcher_flag_is_accepted_by_arguments(self):
+    def test_every_variant_launcher_flag_is_accepted_by_arguments(self):
         import arguments
-        text = (ROOT / 'scripts' / 'run_r3_control.sh').read_text()
+        text = (ROOT / 'scripts' / 'run_variant.sh').read_text()
         flags = set(re.findall(r'(?<![\w-])(--?[a-z][a-z_]*)\s', text.split('ARGS=(', 1)[1].split('\n)', 1)[0]))
         flags |= set(re.findall(r'(--[a-z_]+)\s', text.split('case "$CONFIG" in', 1)[1].split('esac', 1)[0]))
         argv = ['main.py']

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Summarize navigation metrics, LVLM scores, discussion events, and timing.
 
-    python scripts/summarize_r3_logs.py <output.log> [--json]
+    python scripts/summarize_log.py <output.log> [--json]
 
 Reports
   * navigation: MR-SR and MR-SPL computed from versioned EpisodeResult fields.

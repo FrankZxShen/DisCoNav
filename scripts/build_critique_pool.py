@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Build the random-critique pool from logs of full-method (critique) runs.
 
-    python scripts/build_critique_pool.py VLM_EXP/r3_controls/critique/logs/*/output.log \
+    python scripts/build_critique_pool.py VLM_EXP/variants/critique/logs/*/output.log \
         -o data/critique_pool.jsonl
 
 Every successfully parsed ``RefuterOutput`` record with a non-empty

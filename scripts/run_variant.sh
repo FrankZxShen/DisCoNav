@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Discussion and allocation variants (2 robots, HM3D v0.2, 500 steps).
 #
-#   run_r3_control.sh <config> <seed> [extra main.py args ...]
+#   run_variant.sh <config> <seed> [extra main.py args ...]
 #
 # configs:
 #   critique         full method (default flags)
@@ -11,12 +11,12 @@
 #   independent      every robot takes its own argmax frontier (conflicts allowed)
 #   hungarian        exact one-frontier-per-robot maximum-weight assignment
 #   abstention | symmetric | distance | confidence | round_robin
-#                    refuter protocols (supplementary material)
+#                    refuter protocols
 #
 # Environment variables (defaults in brackets):
 #   DISCONAV_BASE_URL       LVLM server of THIS run [http://127.0.0.1:31559];
 #                           start one server per parallel run on its own port
-#   DISCONAV_OUT_ROOT       output root [./VLM_EXP/r3_controls]
+#   DISCONAV_OUT_ROOT       output root [./VLM_EXP/variants]
 #   DISCONAV_CRITIQUE_POOL  pool for random_critique [data/critique_pool.jsonl]
 #   DISCONAV_TASK_CONFIG    [tasks/multi_objectnav_hm3d.yaml]
 #   DISCONAV_TOTAL_SCENES   --total_num_scenes [auto]
@@ -25,15 +25,15 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-CONFIG="${1:?usage: run_r3_control.sh <config> <seed> [main.py args ...]}"
-SEED="${2:?usage: run_r3_control.sh <config> <seed> [main.py args ...]}"
+CONFIG="${1:?usage: run_variant.sh <config> <seed> [main.py args ...]}"
+SEED="${2:?usage: run_variant.sh <config> <seed> [main.py args ...]}"
 shift 2
 
 DISCONAV_TASK_CONFIG="${DISCONAV_TASK_CONFIG:-tasks/multi_objectnav_hm3d.yaml}"
 DISCONAV_MAX_STEPS="${DISCONAV_MAX_STEPS:-500}"
 DISCONAV_TOTAL_SCENES="${DISCONAV_TOTAL_SCENES:-auto}"
 DISCONAV_BASE_URL="${DISCONAV_BASE_URL:-http://127.0.0.1:31559}"
-DISCONAV_OUT_ROOT="${DISCONAV_OUT_ROOT:-./VLM_EXP/r3_controls}"
+DISCONAV_OUT_ROOT="${DISCONAV_OUT_ROOT:-./VLM_EXP/variants}"
 DISCONAV_CRITIQUE_POOL="${DISCONAV_CRITIQUE_POOL:-data/critique_pool.jsonl}"
 
 case "$CONFIG" in
