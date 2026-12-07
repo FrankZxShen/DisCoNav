@@ -112,10 +112,9 @@ You must follow a clear and strict reasoning procedure based on the following ru
 
 **Output Format:**
 
-Only return one of the following:
-
-- **[Yes]** - The scene is worth exploring.
-- **[No]** - The scene is not worth exploring.
+Return exactly one word: Yes or No.
+Yes means the scene is worth exploring. No means the scene is not worth exploring.
+Do not include brackets, quotation marks, Markdown formatting, punctuation, whitespace, or explanations.
 
 ------
 """
