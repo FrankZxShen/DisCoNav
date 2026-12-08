@@ -1380,8 +1380,7 @@ def main():
                             agg_metrics['conflict_rate_count'] += 1
                             logging.info(f"Conflict_Rate_PreAuction: {conflict_rate}")
                         
-                        # 对比实验，重复两次，我们随机选择2个智能体作为反驳者（互相认为对方不合理）
-                        # for i in range(2):
+                        # Run the configured discussion protocol once for this proposal batch.
                         coordinator.run_r2_discussion(MCoCo_Decision_COTs,)
                         # 如果注释掉了，就是消融(消融-去掉R3)
                         _allocation_t0 = time.perf_counter()
